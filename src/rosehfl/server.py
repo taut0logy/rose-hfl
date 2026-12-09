@@ -30,7 +30,7 @@ EvaluateFn = Callable[[Weights], tuple[float, float]]  # weights -> (loss, accur
 
 @dataclass
 class History:
-    """Per-cycle record of a run. Costs are in the units of Section II-D."""
+    """Per-cycle record of a run. Costs are in the units of Section III-D."""
 
     accuracy: list[float] = field(default_factory=list)
     loss: list[float] = field(default_factory=list)

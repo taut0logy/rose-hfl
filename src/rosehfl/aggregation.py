@@ -1,7 +1,7 @@
 """Aggregation rules for the edge servers and the cloud.
 
 Every rule takes the uploads of one group, each a list of arrays in state-dict
-order, and returns the aggregate in the same layout. Section IV of the paper
+order, and returns the aggregate in the same layout. Section V of the paper
 defines the trust rule (edge) and median-centered clipping (cloud); the other
 edge rules are the baselines of Sections VII-B and VII-C.
 """
@@ -108,7 +108,7 @@ def norm_bounding(uploads: Sequence[Weights], sizes: Sequence[int], reference: W
 
 @dataclass(frozen=True)
 class TrustParams:
-    """Constants of the trust rule, named as in Section IV-A."""
+    """Constants of the trust rule, named as in Section V-A."""
 
     prior_strength: float = 2.0    # a_0
     cap_quantile: float = 0.9      # q is this quantile of the distances
@@ -139,7 +139,7 @@ def trust_weights(distances: np.ndarray, sizes: Sequence[int], params: TrustPara
 
 
 def trust_rule(uploads: Sequence[Weights], sizes: Sequence[int], params: TrustParams = TrustParams()) -> Weights:
-    """Edge rule of Section IV-A: weight each upload by its distance to the coordinate-wise median."""
+    """Edge rule of Section V-A (Algorithm 2): weight each upload by its distance to the coordinate-wise median."""
     center = flatten(coordinate_median(uploads))
     distances = np.array([np.linalg.norm(flatten(u) - center) for u in uploads])
     return weighted_average(uploads, trust_weights(distances, sizes, params).tolist())
@@ -185,7 +185,7 @@ class EdgeRule:
 # ---------------------------------------------------------------------------
 
 def centered_clipping(uploads: Sequence[Weights], sizes: Sequence[int]) -> Weights:
-    """Cloud rule of Section IV-B: clip every edge upload to the median distance around the
+    """Cloud rule of Section V-B (Algorithm 3): clip every edge upload to the median distance around the
     coordinate-wise median, then take the data-weighted mean."""
     center = [np.median(np.stack(layers), axis=0) for layers in zip(*uploads)]
     float_layers = [is_float(layer) for layer in uploads[0]]

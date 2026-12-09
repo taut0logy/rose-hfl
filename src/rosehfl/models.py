@@ -111,7 +111,7 @@ def set_weights(model: nn.Module, weights: Weights) -> None:
 
 
 def uncompressed_layers(model: nn.Module) -> set[int]:
-    """State-dict positions sent dense: BatchNorm entries and the classification head (Section II-C)."""
+    """State-dict positions sent dense: BatchNorm entries and the classification head (Section III-C)."""
     bn = [name for name, m in model.named_modules() if isinstance(m, nn.modules.batchnorm._BatchNorm)]
     return {i for i, key in enumerate(model.state_dict())
             if key == model.head or key.startswith(model.head + ".")

@@ -1,4 +1,4 @@
-"""Error-feedback top-k sparsification of model updates (Section II-C).
+"""Error-feedback top-k sparsification of model updates (Section III-C).
 
 A sender compresses ``target - reference`` plus its residual from earlier
 rounds. Each compressed layer keeps its k largest-magnitude entries as fp16

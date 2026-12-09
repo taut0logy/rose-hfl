@@ -1,4 +1,4 @@
-"""Cost First edge selection and client assignment (Section II-B).
+"""Cost First edge selection and client assignment (Section III-B).
 
 An exact mixed-integer program picks the edge servers x_e and the assignment y_ne that minimise
 

@@ -1,4 +1,4 @@
-"""Byzantine clients and compromised edge servers (Section II-E).
+"""Byzantine clients and compromised edge servers (Section III-E).
 
 Non-colluding client attacks corrupt one upload and run on the client.
 Colluding client attacks see every upload of their edge and craft one shared
